@@ -1,0 +1,7 @@
+# Folders
+.venv/
+.vscode/
+downloads/*
+
+# Files
+.env
