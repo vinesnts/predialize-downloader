@@ -45,6 +45,8 @@ pip install requests python-dotenv
 
 ---
 
+---
+
 ## 🔐 Token Bearer (obrigatório)
 
 O token **não é gerado automaticamente** pelo script.
@@ -75,68 +77,55 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ---
 
-## 🔧 Configuração do token no projeto
+## 🔧 Configuração via variáveis de ambiente
 
-Crie um arquivo **`.env`** na raiz do projeto:
+Toda a configuração do projeto é feita via variáveis de ambiente utilizando um arquivo `.env`.
+
+### 📄 Arquivo `.env`
+
+Crie um arquivo `.env` na raiz do projeto com o seguinte conteúdo:
 
 ```env
+# Token Bearer obtido manualmente no navegador
 PREDIALIZE_BEARER_TOKEN=SEU_TOKEN_AQUI
+
+# IDs obtidos a partir da URL do sistema
+COMPANY=company_id
+ENTERPRISE=enterprise_id
+REALTY=realty_id
 ```
 
-> ⚠️ Nunca versionar o arquivo `.env`
-
-Adicione ao `.gitignore`:
-
-```gitignore
-.env
-```
-
----
 
 ## ⚙️ Configuração da API
 
-O endpoint base da API segue este formato:
-
-```
-https://api.predialize.com.br/company/{COMPANY}/enterprise/{ENTERPRISE}/realty/{REALTY}/document
-```
-
-### 📌 Como obter os valores `COMPANY`, `ENTERPRISE` e `REALTY`
-
-Esses valores podem ser obtidos **diretamente pela URL do navegador** ao acessar o imóvel no sistema da Predialize.
-
-#### Passo a passo:
-
-1. Acesse o sistema web:
-
-   👉 [https://app.predialize.com.br/{contrutora}/{empreendimento}](https://app.predialize.com.br)
-
-2. Navegue até o **empreendimento / unidade** desejada
-
-3. Observe a URL no navegador. Ela terá um formato semelhante a:
-
-```
-https://app.predialize.com.br/company/6661a3ddc7ee2a00122eb09a/enterprise/68359e86f5a1c40012c1eef9/realty/68cc283a5f813e0012b19d7a
-```
-
-4. Extraia os IDs diretamente da URL:
-
-* **COMPANY** → `6661a3ddc7ee2a00122eb09a`
-* **ENTERPRISE** → `68359e86f5a1c40012c1eef9`
-* **REALTY** → `68cc283a5f813e0012b19d7a`
-
-5. Atualize o script com esses valores:
+O endpoint base da API é montado automaticamente a partir das variáveis de ambiente:
 
 ```python
 BASE_API_URL = (
-    "https://api.predialize.com.br/company/COMPANY/"
-    "enterprise/ENTERPRISE/"
-    "realty/REALTY/"
+    f"https://api.predialize.com.br/company/{COMPANY}/"
+    f"enterprise/{ENTERPRISE}/"
+    f"realty/{REALTY}/"
     "document"
 )
 ```
 
-> ⚠️ Os IDs são específicos de cada imóvel. Para outro empreendimento ou unidade, repita o processo.
+### 📌 Como obter `COMPANY`, `ENTERPRISE` e `REALTY`
+
+Esses valores são extraídos diretamente da URL do navegador ao acessar o imóvel no sistema da Predialize.
+
+#### Exemplo de URL no navegador:
+
+```
+https://app.predialize.com.br/company/66645454hg5ty4g546446/enterprise/4566564g5g45gd5tg5v/realty/464654y6yg6gdg5dg5
+```
+
+Correspondência:
+
+* **COMPANY** → `66645454hg5ty4g546446`
+* **ENTERPRISE** → `4566564g5g45gd5tg5v`
+* **REALTY** → `464654y6yg6gdg5dg5`
+
+Para outro empreendimento ou unidade, basta copiar os novos valores da URL.
 
 ---
 
